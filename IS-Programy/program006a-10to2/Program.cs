@@ -10,9 +10,9 @@ while(again.ToLower() == "a")
 
     //Hlavička programu
     Console.WriteLine("*************************************");
-    Console.WriteLine("********* Generátor čísel ***********");
+    Console.WriteLine("***** Generátor čísel (10to2) *******");
     Console.WriteLine("*************************************");
-    Console.WriteLine("*********** 4. program yay **********");
+    Console.WriteLine("*********** 6. program yay **********");
     Console.WriteLine("*************************************");
 
 
@@ -97,7 +97,52 @@ while(again.ToLower() == "a")
     Console.WriteLine("====================================");
 
 
-    
+    // Převod maxima do binární/dvojkové soustavy
+
+    //Ošetření speciálních případů
+    if(max == 0)
+    {
+        Console.WriteLine("Binární zápis maxima: 0");
+    }
+    else if (max < 0)
+    {
+        Console.WriteLine("Maximum je záporné číslo - nebudeme řešit.");
+    }
+    else
+    {
+        // Pracovní proměnná - abychom si nepřepsali původní hodnotu max
+        int tempMax = max;
+
+        // Pole pro uložení jednotlivých zbytků (datový typ int má max 32 bitů, velikost 32 tedy vždy postačí)
+        int[] remainders = new int [32];
+
+        // Počítadlo, kolik bitů (zbytků) jsme získali
+        int count = 0;
+
+        // cyklus - dělení dvěma, dokud podíl neklesne na 0
+        while(tempMax > 0)
+        {
+            // Zbytek po dělení 2 (vždy vyjde 0 nebo 1)
+            remainders[count] = tempMax % 2;
+
+            // Celočíselné dělení dvěma (posun na další řád)
+            tempMax = tempMax / 2;
+
+            // Zvedání počtu nalezených zbytků
+            count++;
+        }
+
+        Console.Write($"Binární zápis maxima ({max}): ");
+        // Výpis zbytků v opačném pořadí (od posledního zbytku k prvnímu)
+        for (int i = count - 1; i >= 0; i--)
+        {
+            Console.Write(remainders[i]);
+        }
+        Console.WriteLine();
+
+    }
+
+
 
 
 
