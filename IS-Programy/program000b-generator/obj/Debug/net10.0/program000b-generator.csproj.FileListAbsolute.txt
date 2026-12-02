@@ -1,0 +1,15 @@
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\bin\Debug\net10.0\program000b-generator.exe
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\bin\Debug\net10.0\program000b-generator.deps.json
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\bin\Debug\net10.0\program000b-generator.runtimeconfig.json
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\bin\Debug\net10.0\program000b-generator.dll
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\bin\Debug\net10.0\program000b-generator.pdb
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.GeneratedMSBuildEditorConfig.editorconfig
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.AssemblyInfoInputs.cache
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.AssemblyInfo.cs
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.csproj.CoreCompileInputs.cache
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.sourcelink.json
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.dll
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\refint\program000b-generator.dll
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.pdb
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\program000b-generator.genruntimeconfig.cache
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program000b-generator\obj\Debug\net10.0\ref\program000b-generator.dll

@@ -1,0 +1,15 @@
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\bin\Debug\net10.0\program003b-pravouhly-trojuhlenik.exe
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\bin\Debug\net10.0\program003b-pravouhly-trojuhlenik.deps.json
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\bin\Debug\net10.0\program003b-pravouhly-trojuhlenik.runtimeconfig.json
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\bin\Debug\net10.0\program003b-pravouhly-trojuhlenik.dll
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\bin\Debug\net10.0\program003b-pravouhly-trojuhlenik.pdb
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.GeneratedMSBuildEditorConfig.editorconfig
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.AssemblyInfoInputs.cache
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.AssemblyInfo.cs
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.csproj.CoreCompileInputs.cache
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.sourcelink.json
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.dll
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\refint\program003b-pravouhly-trojuhlenik.dll
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.pdb
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\program003b-pravouhly-trojuhlenik.genruntimeconfig.cache
+C:\aaa\github-tk-is-2026-sk1\IS-Programy\program003b-pravouhly-trojuhlenik\obj\Debug\net10.0\ref\program003b-pravouhly-trojuhlenik.dll

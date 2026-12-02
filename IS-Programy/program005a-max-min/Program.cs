@@ -117,6 +117,7 @@ while(again.ToLower() == "a")
             else
             {
                 // Dolní polovina obrazce
+                stars = i + 1;
                 // TO-DO: samostatně
             }
 
