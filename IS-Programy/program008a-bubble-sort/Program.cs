@@ -80,7 +80,10 @@ while(again.ToLower() == "a")
     Stopwatch myStopwatch = new Stopwatch();
     myStopwatch.Start();
 
-    
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("Provádím řazení pole pomocí Bubble sort algoritmu");
+    Console.WriteLine();    
     
 
     // Vnější cyklus určuje počet průchodů polem (pro n prvků stačí n-1 průchodů)
@@ -110,6 +113,7 @@ while(again.ToLower() == "a")
     Console.WriteLine();
     Console.WriteLine("============================================================");
     Console.WriteLine("Seřazená čísla pomocí algoritmu Bubble sort: ");
+    Console.WriteLine();
     for(int i = 0; i < n; i++)
     {
         Console.Write($"{myRandNumbs[i]}: ");
