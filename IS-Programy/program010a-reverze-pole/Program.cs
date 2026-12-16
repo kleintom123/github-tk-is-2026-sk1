@@ -65,11 +65,28 @@ while(again.ToLower() == "a")
         Console.Write($"{myRandNumbs[i]}; ");
     }
 
+    // Obracení pole
+    for (int i = 0; i < n / 2; i++)
+    {
+        int tmp = myRandNumbs[i];                // Záloha prvku z levé poloviny
+        myRandNumbs[i] = myRandNumbs[n - 1 - i]; // Přesun prvku z pravé poloviny doleva
+        myRandNumbs[n - 1 - i] = tmp;            // Uložení zálohy na odpovídající pozici vpravo
+    }
 
+    // Výpis pole po provedení reverze
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("=================================================");
+    Console.WriteLine("Pole po reverzi:");
+    for (int i = 0; i < n; i++)
+    {
+        Console.Write($"{myRandNumbs[i]}; ");
+    }
+    Console.WriteLine();
+    Console.WriteLine("=================================================");
 
 
     // Dotaz směrem k uživateli na opakování
-    
     Console.WriteLine();
     Console.Write("Pro opakování programu stiskněte klávesu a. Následně potvrďte klaváseou Enter ");
     Console.WriteLine("Jakoukoliv jinou klávesou program ukončíte");
