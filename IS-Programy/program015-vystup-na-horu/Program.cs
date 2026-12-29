@@ -23,7 +23,7 @@ while(again.ToLower() == "a"){
     }
 
     // Výpočet vrstevnice (step) z cílové výšky (targetHeight)
-    int step = targetHeight / 10;
+    int step = targetHeight / 20;
     if (step == 0)
     {
         step = 1;
@@ -42,8 +42,58 @@ while(again.ToLower() == "a"){
     double timeHours = (slopeDistanceKm / avgSpeedKmH) + (targetHeight / avgClimbMH);
     TimeSpan duration = TimeSpan.FromHours(timeHours);
 
+    // Vytvoření a naplnění pole vrstevnic
+    int levelCount = (targetHeight / step) + 1;
+    int [] contours = new int[levelCount];
 
+    for (int i = 0; i < levelCount; i++)
+    {
+        contours[i] = i * step;
+    }
 
+    // Poslední prvek (vrchol) bude vždy targetHeight
+    contours[levelCount - 1] = targetHeight;
+
+    // Vykreslení hory
+
+    Console.WriteLine();
+    Console.WriteLine("--- VIZUALIZACE HORY ---");
+    Console.WriteLine();
+
+    for (int i = levelCount - 1; i >= 0; i--)
+    {
+        int currentHeight = contours[i];
+        int rowFromTop = (levelCount - 1) - i;
+
+    // Výška vlevo 
+    Console.ForegroundColor = ConsoleColor.Gray;
+    Console.Write($"{currentHeight,4} m | ");
+
+    // Vnitřní cyklus 1: mezery zleva 
+    for (int s = 0; s < i; s++)
+    {
+        Console.Write(" ");
+    }
+
+    // Vnitřní cyklus 2: vykreslení hvězdiček s animací
+    Console.ForegroundColor = (i == levelCount - 1) ? ConsoleColor.Yellow : ConsoleColor.DarkGreen;
+    int starCount = rowFromTop + 1;
+
+    for (int j = 1; j <= starCount; j++)
+    {
+        Console.Write("* ");
+        System.Threading.Thread.Sleep(System.TimeSpan.FromMilliseconds(20));
+    }
+
+    // Označení vrcholu
+    if (i == levelCount - 1)
+    {
+        Console.Write($" <-- VRCHOL ({targetHeight} m)");
+    }
+
+    Console.ResetColor();
+    Console.WriteLine();
+    }
 
     // Výpis statistik
     Console.WriteLine();
