@@ -38,15 +38,50 @@ while(again.ToLower() == "a"){
         step = 1;
     }
 
-    // Průměrná rychlost (v MVP pevná)
-    double avgSpeedKmH = 4.0;
-    double avgClimbMH = 400.0;
 
     // Výpočet vzdálenosti po svahu (Pythagorova věta)
     double heightKm = elevationGain / 1000.0;
     double horizontalDistanceKm = heightKm * 3.0;
     double slopeDistanceKm = Math.Sqrt(Math.Pow(horizontalDistanceKm, 2) + Math.Pow(heightKm, 2));
     
+    // Výběr profilu trasy
+    Console.WriteLine();
+    Console.WriteLine("Vyberte profil terénu / tempo:");
+    Console.WriteLine("1 - Pohodová turistika (4,0 km/h | 400 výškových m/h)");
+    Console.WriteLine("2 - Svižný výstup      (5,0 km/h | 550 výškových m/h)");
+    Console.WriteLine("3 - Náročný terén      (3,5 km/h | 350 výškových m/h)");
+    Console.WriteLine("Vaše volba (1-3): ");
+
+    int difficulty;
+    while (!int.TryParse(Console.ReadLine(), out difficulty) || difficulty < 1 || difficulty > 3)
+    {
+        Console.Write("Neplatná volba. Zadejte číslo 1, 2 nebo 3: ");
+    }
+
+    double avgSpeedKmH = 5.0;
+    double avgClimbMH = 550.0;
+    string difficultyName = "Svižný výstup";
+
+    switch (difficulty)
+    {
+        case 1:
+            avgSpeedKmH = 4.0;
+            avgClimbMH = 400.0;
+            difficultyName = "Pohodová turistika";
+            break;
+        case 2:
+            avgSpeedKmH = 5.0;
+            avgClimbMH = 550.0;
+            difficultyName = "Svižný výstup";
+            break;
+        case 3:
+            avgSpeedKmH = 3.5;
+            avgClimbMH = 350.0;
+            difficultyName = "Náročný terén";
+            break;        
+    }
+
+
     // Výpočet času 
     double timeHours = (slopeDistanceKm / avgSpeedKmH) + (elevationGain / avgClimbMH);
     TimeSpan duration = TimeSpan.FromHours(timeHours);
@@ -140,14 +175,14 @@ while(again.ToLower() == "a"){
 
     // Výpis statistik
     Console.WriteLine();
-    Console.WriteLine("====================================");
+    Console.WriteLine("====================================================");
     Console.WriteLine($"Cílová výška: {targetHeight} m | Krok vrstevnice: {step} m");
     Console.WriteLine($"Ušlá vzdálenost: {slopeDistanceKm:F2} km");
     Console.WriteLine($"Odhadovaný čas: {(int)duration.TotalHours} hod {duration.Minutes} min");
-    Console.WriteLine("====================================");
+    Console.WriteLine($"Profil terénu: {difficultyName}");
+    Console.WriteLine("====================================================");
     Console.WriteLine();
 
-    // Zde budeme pokračovat konkrétním algoritmem
     
 
 
