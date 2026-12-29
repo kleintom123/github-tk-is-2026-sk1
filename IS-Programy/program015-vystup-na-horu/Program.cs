@@ -86,6 +86,14 @@ while(again.ToLower() == "a"){
     double timeHours = (slopeDistanceKm / avgSpeedKmH) + (elevationGain / avgClimbMH);
     TimeSpan duration = TimeSpan.FromHours(timeHours);
 
+    // Výpočet přestávek
+    int breakCount =(int)duration.TotalHours;
+    int totalBreakMinutes = breakCount * 10;
+    TimeSpan breakDuration = TimeSpan.FromMinutes(totalBreakMinutes);
+
+    // Celkový čas výstupu včetně přestávek
+    TimeSpan totalDuration = duration + breakDuration;
+
     // Vytvoření a naplnění pole vrstevnic
     int levelCount = (elevationGain / step) + 1;
     int [] contours = new int[levelCount];
@@ -120,6 +128,37 @@ while(again.ToLower() == "a"){
         else
             zoneLabels[i] = "Věčný sníh a ledovce";    
     }
+
+    // Naplnění pole arrivalTimes a pole přestávek (hasBreak)
+
+    TimeSpan[] arrivalTimes = new TimeSpan[levelCount];
+    bool[] hasBreak = new bool[levelCount];
+    int previousBreaks = 0;
+
+    for (int i = 0; i < levelCount; i++)
+    {
+        int currentGain = contours[i] - startHeight;
+
+        double currHeightKm = currentGain / 1000.0;
+        double currHorizontalKm = currHeightKm * 3.0;
+        double currSlopeKm = Math.Sqrt(Math.Pow(currHorizontalKm, 2) + Math.Pow(currHeightKm, 2));
+
+        double currTimeHours = (currSlopeKm / avgSpeedKmH) + (currentGain / avgClimbMH);
+        TimeSpan currWalkDuration = TimeSpan.FromHours(currTimeHours);
+
+        // Kolik celých hodin čisté chůze jsme ušli k této vrstevnici
+        int breaksSoFar = (int)currWalkDuration.TotalHours;
+
+        // Pokud od poslední vrstevnice přibyla další celá hodina -> tady dáme pauzu
+        if (breaksSoFar > previousBreaks)
+        {
+            hasBreak[i] = true;
+            previousBreaks = breaksSoFar;
+        }
+
+        // Do výsledného času započítáme i všechny dosavadní přestávky
+        arrivalTimes[i] = currWalkDuration + TimeSpan.FromMinutes(breaksSoFar * 10);
+    }   
 
     // Vykreslení hory
     Console.WriteLine();
@@ -160,13 +199,17 @@ while(again.ToLower() == "a"){
     Console.Write(new string(' ', paddindRight));
     Console.ForegroundColor = (i == levelCount - 1) ? ConsoleColor.Yellow : ConsoleColor.Cyan;
 
-   if (i == levelCount - 1)
+
+    string formattedTime = $"{(int)arrivalTimes[i].TotalHours:D2}:{arrivalTimes[i].Minutes:D2}";
+    string breakNote = hasBreak[i] ? " (+10 min pauza)" : "";
+
+    if (i == levelCount - 1)
     {
-        Console.Write($"  <-- VRCHOL ({targetHeight} m) | {zoneLabels[i]}");           
+        Console.Write($"  <-- VRCHOL ({targetHeight} m) | {formattedTime} | {zoneLabels[i]}{breakNote}");
     }
     else
     {
-    Console.Write($"  | {zoneLabels[i]}");        
+        Console.Write($"  | {formattedTime} | {zoneLabels[i]}{breakNote}");
     }
 
     Console.ResetColor();
@@ -180,6 +223,9 @@ while(again.ToLower() == "a"){
     Console.WriteLine($"Ušlá vzdálenost: {slopeDistanceKm:F2} km");
     Console.WriteLine($"Odhadovaný čas: {(int)duration.TotalHours} hod {duration.Minutes} min");
     Console.WriteLine($"Profil terénu: {difficultyName}");
+    Console.WriteLine($"Čistý čas chůze: {(int)duration.TotalHours} hod {duration.Minutes} min");
+    Console.WriteLine($"Plánované přestávky: {breakCount}x (celkem {totalBreakMinutes} min)");
+    Console.WriteLine($"Celkový čas výstupu: {(int)totalDuration.TotalHours} hod {totalDuration.Minutes} min");
     Console.WriteLine("====================================================");
     Console.WriteLine();
 
