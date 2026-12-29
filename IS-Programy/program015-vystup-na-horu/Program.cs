@@ -13,17 +13,26 @@ while(again.ToLower() == "a"){
     Console.WriteLine();
 
 
+    // Načtení startovní výšky
+    Console.Write($"Zadejte startovní výšku (0 - {maxHeight - 1} m): ");
+    int startHeight;
+    while (!int.TryParse(Console.ReadLine(), out startHeight) || startHeight < 0 || startHeight >= maxHeight)
+    {
+        Console.Write($"Nezadali jste platnou výšku. Zadejte celé číslo od 0 do {maxHeight - 1}: ");
+    }
 
     // Načtení cílové výšky
     Console.Write($"Zadejte cílovou výšku (0 - {maxHeight} m): ");
     int targetHeight;
-    while (!int.TryParse(Console.ReadLine(), out targetHeight) || targetHeight < 0 || targetHeight > maxHeight)
+    while (!int.TryParse(Console.ReadLine(), out targetHeight) || targetHeight <= startHeight || targetHeight > maxHeight)
     {
         Console.Write($"Nezadali jste platnou výšku. Zadejte celé číslo od 0 do {maxHeight}: ");
     }
 
-    // Výpočet vrstevnice (step) z cílové výšky (targetHeight)
-    int step = targetHeight / 20;
+    // Výpočet vrstevnice (step) s převýšením
+    int elevationGain = targetHeight - startHeight;
+
+    int step = elevationGain / 20;
     if (step == 0)
     {
         step = 1;
@@ -34,28 +43,50 @@ while(again.ToLower() == "a"){
     double avgClimbMH = 400.0;
 
     // Výpočet vzdálenosti po svahu (Pythagorova věta)
-    double heightKm = targetHeight / 1000.0;
+    double heightKm = elevationGain / 1000.0;
     double horizontalDistanceKm = heightKm * 3.0;
     double slopeDistanceKm = Math.Sqrt(Math.Pow(horizontalDistanceKm, 2) + Math.Pow(heightKm, 2));
     
     // Výpočet času 
-    double timeHours = (slopeDistanceKm / avgSpeedKmH) + (targetHeight / avgClimbMH);
+    double timeHours = (slopeDistanceKm / avgSpeedKmH) + (elevationGain / avgClimbMH);
     TimeSpan duration = TimeSpan.FromHours(timeHours);
 
     // Vytvoření a naplnění pole vrstevnic
-    int levelCount = (targetHeight / step) + 1;
+    int levelCount = (elevationGain / step) + 1;
     int [] contours = new int[levelCount];
 
     for (int i = 0; i < levelCount; i++)
     {
-        contours[i] = i * step;
+        contours[i] = startHeight + (i * step);
     }
 
     // Poslední prvek (vrchol) bude vždy targetHeight
     contours[levelCount - 1] = targetHeight;
 
-    // Vykreslení hory
+    // Vytvoření a plnění pole zoneLabels
+    string[] zoneLabels = new string[levelCount];
 
+    for (int i = 0; i < levelCount; i++)
+    {
+        int h = contours[i];
+
+        if(h == 0)
+            zoneLabels[i] = "Údolí";
+        else if (h <= 800)
+            zoneLabels[i] = "Podhůří (listnatý les)";
+        else if (h <= 1400)
+            zoneLabels[i] = "Horský les (smrčiny)";
+        else if (h <= 1900)
+            zoneLabels[i] = "Kosodřevina";
+        else if (h <= 2600)
+            zoneLabels[i] = "Alpinské louky a sutě";
+        else if (h <= 3500)
+            zoneLabels[i] = "Vysokohorské skály";
+        else
+            zoneLabels[i] = "Věčný sníh a ledovce";    
+    }
+
+    // Vykreslení hory
     Console.WriteLine();
     Console.WriteLine("--- VIZUALIZACE HORY ---");
     Console.WriteLine();
@@ -69,13 +100,13 @@ while(again.ToLower() == "a"){
     Console.ForegroundColor = ConsoleColor.Gray;
     Console.Write($"{currentHeight,4} m | ");
 
-    // Vnitřní cyklus 1: mezery zleva 
+    // Mezery zleva 
     for (int s = 0; s < i; s++)
     {
         Console.Write(" ");
     }
 
-    // Vnitřní cyklus 2: vykreslení hvězdiček s animací
+    // Vykreslení hvězdiček s animací
     Console.ForegroundColor = (i == levelCount - 1) ? ConsoleColor.Yellow : ConsoleColor.DarkGreen;
     int starCount = rowFromTop + 1;
 
@@ -85,10 +116,22 @@ while(again.ToLower() == "a"){
         System.Threading.Thread.Sleep(System.TimeSpan.FromMilliseconds(20));
     }
 
-    // Označení vrcholu
-    if (i == levelCount - 1)
+    // Zarovnání a výpis zón
+    int maxStarsWidth = levelCount * 2;
+    int currentLineWidth = i + (starCount * 2);
+    int paddindRight = maxStarsWidth - currentLineWidth;
+    if (paddindRight < 0) paddindRight = 0;
+
+    Console.Write(new string(' ', paddindRight));
+    Console.ForegroundColor = (i == levelCount - 1) ? ConsoleColor.Yellow : ConsoleColor.Cyan;
+
+   if (i == levelCount - 1)
     {
-        Console.Write($" <-- VRCHOL ({targetHeight} m)");
+        Console.Write($"  <-- VRCHOL ({targetHeight} m) | {zoneLabels[i]}");           
+    }
+    else
+    {
+    Console.Write($"  | {zoneLabels[i]}");        
     }
 
     Console.ResetColor();
